@@ -1,12 +1,27 @@
 module Enumerable
-  # Your code goes here
+
+  def my_each_with_index
+    if !block_given? 
+      return to_enum(:my_each_with_index)
+    end
+
+    counter = 0
+    my_each do |element|
+      yield element, counter
+      counter += 1
+    end 
+    self
+  end
+
 end
+
 
 # You will first have to define my_each
 # on the Array class. Methods defined in
 # your enumerable module will have access
 # to this method
 class Array
+  
   def my_each
     unless block_given?
       return to_enum(:my_each) 
@@ -21,3 +36,4 @@ class Array
   end
 
 end
+
