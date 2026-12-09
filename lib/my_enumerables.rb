@@ -95,13 +95,31 @@ module Enumerable
     end
 
     my_array = []
-    my_each do |element|
-    answer = yield element 
-    my_array << answer
-    end
-  my_array
+      my_each do |element|
+      answer = yield element 
+      my_array << answer
+      end
+    my_array
   end
-end
+
+
+
+  def my_inject(initial)
+     if !block_given? 
+      return to_enum(:my_inject)
+    end
+
+    sum = initial
+    my_each do |element|
+      answer = yield sum, element
+      sum = answer
+    end
+    sum
+  end
+end 
+
+
+
 
 
 # You will first have to define my_each
@@ -122,5 +140,5 @@ class Array
     end
     self
   end
-
 end 
+ 
