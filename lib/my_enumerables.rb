@@ -72,6 +72,22 @@ module Enumerable
     true
   end
 
+  def my_count
+    if !block_given? 
+      return self.count()
+    end
+
+    counter = 0 
+
+    my_each do |element|
+      answer = yield element 
+      if answer == true 
+        counter += 1
+      end
+    end
+    counter
+  end
+
 end
 
 
