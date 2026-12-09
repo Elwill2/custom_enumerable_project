@@ -13,6 +13,22 @@ module Enumerable
     self
   end
 
+  def my_select
+    if !block_given? 
+      return to_enum(:my_select)
+    end 
+
+      my_array = []
+      my_each do |n|
+      answer = yield n
+
+        if answer == true 
+        my_array << n
+        end
+      end 
+      my_array
+  end
+
 end
 
 
@@ -35,5 +51,4 @@ class Array
     self
   end
 
-end
-
+end 
