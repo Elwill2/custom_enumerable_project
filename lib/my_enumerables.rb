@@ -29,6 +29,21 @@ module Enumerable
       my_array
   end
 
+
+  def my_all?
+    if !block_given? 
+      return to_enum(:my_all?)
+    end 
+
+    my_each do |element|
+      answer = yield element
+      if answer == false
+        return false 
+      end
+    end
+    true
+  end
+
 end
 
 
