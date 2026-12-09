@@ -44,6 +44,21 @@ module Enumerable
     true
   end
 
+  def my_any? 
+    if !block_given? 
+      return to_enum(:my_any?)
+    end 
+
+    my_each do |element|
+      answer = yield element
+      if answer == true
+        return true 
+      end
+    end
+    false
+    
+  end
+
 end
 
 
