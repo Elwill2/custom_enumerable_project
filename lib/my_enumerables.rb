@@ -56,7 +56,20 @@ module Enumerable
       end
     end
     false
-    
+  end
+
+  def my_none? 
+    if !block_given? 
+      return to_enum(:my_none?)
+    end 
+
+   my_each do |element|
+      answer = yield element
+      if answer == true
+        return false
+      end
+    end
+    true
   end
 
 end
