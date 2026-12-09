@@ -88,6 +88,19 @@ module Enumerable
     counter
   end
 
+
+  def my_map
+    if !block_given?
+      return to_enum(:my_map)
+    end
+
+    my_array = []
+    my_each do |element|
+    answer = yield element 
+    my_array << answer
+    end
+  my_array
+  end
 end
 
 
